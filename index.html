@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ديوان الشعلان الترفيهي — السجل الإداري والتشغيلي الموثّق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --parchment: #f3ead8;
+      --parchment-light: #fbf6ec;
+      --parchment-dark: #e3d3b4;
+      --ink: #1e140e;
+      --ink-muted: #564132;
+      --copper: #9e4f1e;
+      --copper-deep: #5e290c;
+      --gold: #b8843f;
+      --seal: #7c231d;
+      --line: rgba(94, 41, 12, 0.28);
+      --line-strong: rgba(94, 41, 12, 0.55);
+      --radius: 6px;
+      --shadow: 0 18px 40px rgba(30, 20, 14, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+      color: var(--ink);
+      background-color: var(--parchment);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(184, 132, 63, 0.18), transparent 60%),
+        repeating-linear-gradient(0deg, rgba(94,41,12,0.018) 0px, rgba(94,41,12,0.018) 1px, transparent 1px, transparent 28px);
+      line-height: 1.78;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 70;
+      background: #1b110b;
+      color: var(--parchment-light);
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      margin-left: auto;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-emblem {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: "Aref Ruqaa", serif;
+      color: #f3d39b;
+      font-size: 1.05rem;
+    }
+    .brand-title { font-family: "Amiri", serif; font-size: 1.3rem; color: #f6ddb0; }
+    .brand-sub { font-size: 0.76rem; color: #d5be9a; border-right: 1px solid rgba(213,190,154,0.35); padding-right: 10px; }
+
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #ead7b7;
+      text-decoration: none;
+      font-size: 0.82rem;
+      padding: 5px 9px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(184, 132, 63, 0.2);
+      border-color: rgba(184, 132, 63, 0.55);
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #c79248, #9b6523);
+      color: #180f09;
+      border: 0;
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-outline {
+      background: transparent;
+      color: #f3d39b;
+      border: 1px solid rgba(184, 132, 63, 0.65);
+      border-radius: 4px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .shell {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 26px;
+      align-items: start;
+    }
+
+    .rail {
+      position: sticky;
+      top: 78px;
+      background: var(--parchment-light);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .rail h2 {
+      margin: 0 0 10px;
+      font-family: "Amiri", serif;
+      font-size: 1.15rem;
+      color: var(--copper-deep);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    .rail ul { list-style: none; margin: 0; padding: 0; }
+    .rail li + li { margin-top: 3px; }
+    .rail a {
+      display: flex;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+      padding: 6px 8px;
+      border-radius: 4px;
+    }
+    .rail a:hover, .rail a.active {
+      background: var(--parchment-dark);
+      color: var(--copper-deep);
+      font-weight: 700;
+    }
+    .rail-seal {
+      margin-top: 14px;
+      padding: 10px;
+      border: 1px dashed var(--seal);
+      border-radius: 4px;
+      text-align: center;
+      color: var(--seal);
+      font-size: 0.78rem;
+      background: rgba(124, 35, 29, 0.04);
+    }
+
+    .manuscript {
+      background: var(--parchment-light);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 34px 36px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .manuscript::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(184, 132, 63, 0.45);
+      pointer-events: none;
+      border-radius: 4px;
+    }
+    .doc-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+    .stamp {
+      display: inline-block;
+      border: 2px solid var(--seal);
+      color: var(--seal);
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 2px 10px;
+      border-radius: 3px;
+      transform: rotate(-2deg);
+    }
+    .manuscript h1 {
+      margin: 0 0 8px;
+      font-family: "Aref Ruqaa", "Amiri", serif;
+      font-size: clamp(2rem, 3.8vw, 2.85rem);
+      color: var(--copper-deep);
+      line-height: 1.3;
+    }
+    .lead { margin: 0 0 22px; color: var(--ink-muted); font-size: 1rem; }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 2px solid var(--line-strong);
+      border-bottom: 2px solid var(--line-strong);
+      background: rgba(227, 211, 180, 0.35);
+    }
+    .kpi { padding: 14px 12px; border-left: 1px solid var(--line); }
+    .kpi:last-child { border-left: 0; }
+    .kpi strong { display: block; font-size: 1.25rem; color: var(--copper-deep); }
+    .kpi span { font-size: 0.8rem; color: var(--ink-muted); }
+
+    .sec {
+      margin-top: 26px;
+      background: var(--parchment-light);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1.5px solid var(--line-strong);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-family: "Amiri", serif;
+      font-size: 1.65rem;
+      color: var(--copper-deep);
+    }
+    .sec-num {
+      font-size: 0.78rem;
+      background: var(--parchment-dark);
+      color: var(--copper-deep);
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .floors-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .floor-card {
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fffdf8;
+    }
+    .floor-media { aspect-ratio: 16/10; overflow: hidden; position: relative; background: var(--parchment-dark); }
+    .floor-media img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
+    .floor-badge {
+      position: absolute; bottom: 8px; right: 8px;
+      background: rgba(27, 17, 11, 0.88); color: #f6ddb0;
+      font-size: 0.74rem; padding: 2px 8px; border-radius: 3px;
+    }
+    .floor-body { padding: 14px; }
+    .floor-body h3 { margin: 0 0 6px; color: var(--copper-deep); font-size: 1.04rem; }
+    .floor-body p { margin: 0; font-size: 0.9rem; color: var(--ink-muted); }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .search {
+      flex: 1 1 220px;
+      padding: 8px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      background: #fffdf8;
+      font-family: inherit;
+      color: var(--ink);
+    }
+    .chip-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--parchment-dark);
+      color: var(--ink);
+      padding: 7px 11px;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+    .chip-btn[aria-pressed="true"] {
+      background: var(--copper-deep);
+      color: #fff;
+      border-color: var(--copper-deep);
+      font-weight: 600;
+    }
+
+    .school-block {
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: 20px;
+      background: #fffdf8;
+      margin-bottom: 18px;
+    }
+    .school-block:last-child { margin-bottom: 0; }
+    .school-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .school-head h3 { margin: 0; font-family: "Amiri", serif; font-size: 1.35rem; color: var(--copper-deep); }
+    .count-pill {
+      font-size: 0.78rem;
+      background: rgba(158, 79, 30, 0.12);
+      color: var(--copper-deep);
+      border: 1px solid rgba(158, 79, 30, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .critique-note {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      background: rgba(227, 211, 180, 0.45);
+      border-right: 3px solid var(--gold);
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line-strong); border-radius: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; background: #fffdf8; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+    th { background: var(--parchment-dark); color: var(--copper-deep); font-weight: 700; }
+    tr:last-child td { border-bottom: 0; }
+
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card-box {
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: 16px;
+      background: #fffdf8;
+    }
+    .card-box h3 { margin: 0 0 8px; color: var(--copper-deep); font-size: 1.04rem; }
+
+    .colophon {
+      margin-top: 28px;
+      background: #1b110b;
+      color: var(--parchment-light);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .colophon h2 { margin: 0 0 4px; font-family: "Amiri", serif; color: #f6ddb0; }
+    .colophon p { margin: 0; color: #dfd0b8; font-size: 0.94rem; }
+    .team { display: flex; gap: 8px; flex-wrap: wrap; }
+    .team span {
+      border: 1px solid rgba(184, 132, 63, 0.7);
+      background: rgba(184, 132, 63, 0.16);
+      color: #f9e6c4;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 120;
+      background: rgba(14, 9, 5, 0.92);
+      align-items: center; justify-content: center; flex-direction: column; padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 78vh; border-radius: 6px; border: 1px solid var(--gold); }
+    .lightbox-cap { color: #f6ddb0; margin-top: 10px; }
+    .lightbox-actions { display: flex; gap: 8px; margin-top: 10px; }
+
+    @media print {
+      .topbar, .rail, .controls, .lightbox, .btn-gold, .btn-outline { display: none !important; }
+      .shell { grid-template-columns: 1fr; padding: 0; }
+      .sec, .manuscript { box-shadow: none; break-inside: avoid; }
+    }
+    @media (max-width: 980px) {
+      .shell { grid-template-columns: 1fr; }
+      .rail { display: none; }
+      .kpi-strip, .floors-grid, .two-col, .three-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-emblem">ش</span>
+        <span class="brand-title">ديوان الشعلان الترفيهي</span>
+        <span class="brand-sub">سجل أرشيفي • دمشق</span>
+      </a>
+      <nav class="nav-links" aria-label="أقسام السجل">
+        <a href="#floors">الأقسام</a>
+        <a href="#schools">المدارس والمبادئ</a>
+        <a href="#staff">الكادر (42)</a>
+        <a href="#env">البيئة</a>
+        <a href="#plan">الخطة الخمسية</a>
+        <a href="#ops">السلامة وKPI</a>
+      </nav>
+      <button type="button" class="btn-outline" id="printBtn">طباعة / PDF</button>
+      <button type="button" class="btn-gold" id="resetFilterBtn">عرض الكل</button>
+    </div>
+  </header>
+
+  <div class="shell" id="top">
+    <aside class="rail">
+      <h2>فهرس الديوان</h2>
+      <ul>
+        <li><a href="#floors">01 • دليل الطوابق</a></li>
+        <li><a href="#schools">02 • المدارس الإدارية</a></li>
+        <li><a href="#staff">03 • الهيكل البشري</a></li>
+        <li><a href="#env">04 • دراسة البيئة</a></li>
+        <li><a href="#plan">05 • الخطة الخمسية</a></li>
+        <li><a href="#ops">06 • الرقابة وKPI</a></li>
+        <li><a href="#credits">07 • فريق التنفيذ</a></li>
+      </ul>
+      <div class="rail-seal">
+        سجل موثّق • 4 طوابق + السطح<br />
+        الملاك: 42 موظفاً
+      </div>
+    </aside>
+
+    <main>
+      <section class="manuscript">
+        <div class="doc-meta">
+          <span>رقم الوثيقة: <strong>SHL-ADM-V2</strong> • الشعلان، دمشق</span>
+          <span class="stamp">معتمد للتدقيق الأكاديمي</span>
+        </div>
+        <h1>منشأة الشعلان الترفيهية</h1>
+        <p class="lead">
+          وثيقة تشغيلية وأرشيفية تجمع بين الطابع الدمشقي الكريمي والنحاسي وبين المدارس الإدارية الكلاسيكية
+          والسلوكية والحديثة، لتنظيم تشغيل مبنى من أربعة طوابق وسطح بكادر يضم 42 موظفاً.
+        </p>
+        <div class="kpi-strip">
+          <div class="kpi"><strong>14 + 5</strong><span>مبادئ وعناصر فايول</span></div>
+          <div class="kpi"><strong>4 ركائز</strong><span>تنظيم ماكس فيبر</span></div>
+          <div class="kpi"><strong>2 + 2</strong><span>علاقات إنسانية ومداخل حديثة</span></div>
+          <div class="kpi"><strong>42 / 5 سنين</strong><span>كادر وخطة تشغيلية</span></div>
+        </div>
+      </section>
+
+      <section class="sec" id="floors">
+        <div class="sec-head">
+          <h2>أولاً: دليل الطوابق والأقسام</h2>
+          <span class="sec-num">وثيقة مصورة</span>
+        </div>
+        <div class="floors-grid">
+          <article class="floor-card">
+            <div class="floor-media">
+              <img src="./images/bowling.jpg" alt="قسم البولينغ في منشأة الشعلان" loading="lazy" />
+              <span class="floor-badge">Bowling</span>
+            </div>
+            <div class="floor-body">
+              <h3>قسم البولينغ</h3>
+              <p>مسارات مجهزة بأنظمة تسجيل وصيانة دورية لخدمة العائلات والشباب.</p>
+            </div>
+          </article>
+          <article class="floor-card">
+            <div class="floor-media">
+              <img src="./images/snack.jpg" alt="قسم السناك في منشأة الشعلان" loading="lazy" />
+              <span class="floor-badge">Snack</span>
+            </div>
+            <div class="floor-body">
+              <h3>قسم السناك والضيافة</h3>
+              <p>ركن ضيافة ومأكولات خفيفة يضبط زمن الانتظار بين الجولات.</p>
+            </div>
+          </article>
+          <article class="floor-card">
+            <div class="floor-media">
+              <img src="./images/game-zone.jpg" alt="منطقة الألعاب في منشأة الشعلان" loading="lazy" />
+              <span class="floor-badge">Game Zone</span>
+            </div>
+            <div class="floor-body">
+              <h3>منطقة الألعاب</h3>
+              <p>تجهيزات تفاعلية تحت إشراف مباشر لمعايير السلامة والتشغيل.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="sec" id="schools">
+        <div class="sec-head">
+          <h2>ثانياً: المدارس الإدارية وتوظيفها الموثّق</h2>
+          <span class="sec-num">تحليل وتطبيق</span>
+        </div>
+
+        <div class="controls">
+          <input type="search" class="search" id="searchBox" placeholder="ابحث عن مبدأ أو مدرسة أو أثر..." aria-label="بحث في المدارس والمبادئ" />
+          <button type="button" class="chip-btn" data-school="all" aria-pressed="true">الكل</button>
+          <button type="button" class="chip-btn" data-school="fayol" aria-pressed="false">هنري فايول (14)</button>
+          <button type="button" class="chip-btn" data-school="weber" aria-pressed="false">ماكس فيبر (4)</button>
+          <button type="button" class="chip-btn" data-school="human" aria-pressed="false">مايو وماسلو (2)</button>
+          <button type="button" class="chip-btn" data-school="modern" aria-pressed="false">المداخل الحديثة (2)</button>
+        </div>
+
+        <article class="school-block" data-school-id="fayol">
+          <div class="school-head">
+            <h3>1. المدرسة الكلاسيكية — هنري فايول</h3>
+            <span class="count-pill">14 مبدأ + 5 عناصر إدارية</span>
+          </div>
+          <div class="critique-note">
+            <strong>ملاحظة نقدية للدكتور:</strong> عناصر فايول الخمسة (تخطيط، تنظيم، قيادة، تنسيق، رقابة) تمنح الانضباط، لكن تطبيقها في منشأة ترفيهية يتطلب موازنتها بالعلاقات الإنسانية حتى لا تتحول الورديات إلى روتين جامد.
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>المبدأ</th>
+                  <th>التوظيف في الشعلان</th>
+                  <th>الاستفادة</th>
+                  <th>النتيجة المتوقعة</th>
+                </tr>
+              </thead>
+              <tbody id="fayolRows"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="school-block" data-school-id="weber">
+          <div class="school-head">
+            <h3>2. التنظيم البيروقراطي — ماكس فيبر</h3>
+            <span class="count-pill">4 ركائز تنظيمية</span>
+          </div>
+          <div class="critique-note">
+            <strong>ملاحظة نقدية:</strong> البيروقراطية هنا تعني «الوضوح والقابلية للتدقيق» لا البيروقراطية الورقية المعطّلة؛ وتُفعّل عند الفحص والسلامة فقط.
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>الركيزة</th><th>التوظيف</th><th>الاستفادة</th><th>النتيجة المتوقعة</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>التخصص الوظيفي</td><td>توصيفات وظيفية لكادر 42 موظفاً.</td><td>فصل المهام بين الصالات والسناك والصيانة.</td><td>تقليل التداخل والمساءلة الدقيقة.</td></tr>
+                <tr><td>التسلسل الهرمي الرسمي</td><td>خطوط سلطة واضحة من الإدارة للورديات.</td><td>وضوح المرجعية الرقابية.</td><td>سرعة اتخاذ القرارات التصحيحية.</td></tr>
+                <tr><td>القواعد والإجراءات المكتوبة</td><td>سجلات فحص افتتاحية وإغلاقية للكهرباء والسطح.</td><td>قابلية التدقيق والتفتيش.</td><td>انخفاض الأعطال المفاجئة.</td></tr>
+                <tr><td>الحياد والموضوعية</td><td>معايير ثابتة للتقييم والالتزام.</td><td>نقل سلس للخبرة.</td><td>سهولة تدريب البدلاء وثبات الجودة.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="school-block" data-school-id="human">
+          <div class="school-head">
+            <h3>3. العلاقات الإنسانية والحوافز — إلتون مايو وماسلو</h3>
+            <span class="count-pill">عنصران رئيسيان</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>العنصر</th><th>التوظيف</th><th>الاستفادة</th><th>النتيجة المتوقعة</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>العلاقات الإنسانية (مايو)</td><td>إحاطات قصيرة قبل الوردية ومناوبات متوازنة.</td><td>تخفيف ضغط الذروة المسائية.</td><td>تحسن نبرة التعامل وروح التعاون.</td></tr>
+                <tr><td>تدرج الحاجات والحوافز (ماسلو)</td><td>ربط التقدير بالأمان الوظيفي ثم الحوافز والتطوير.</td><td>تعزيز الانتماء الوظيفي.</td><td>تراجع الاحتراق الوظيفي ودوران الكادر.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="school-block" data-school-id="modern">
+          <div class="school-head">
+            <h3>4. المداخل الإدارية الحديثة</h3>
+            <span class="count-pill">مدخلان (النظم والموقفي)</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>المدخل</th><th>التوظيف</th><th>الاستفادة</th><th>النتيجة المتوقعة</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>مدخل النظم</td><td>ربط المدخلات (42 موظفاً، طاقة، مخزون) بالعمليات والمخرجات والتغذية الراجعة.</td><td>رؤية شاملة للمنشأة.</td><td>استقرار الأداء وتحسين مستمر.</td></tr>
+                <tr><td>المدخل الموقفي</td><td>إعادة توجيه الدعم للسناك أو البولينغ في الذروة وتفعيل خطط الطوارئ.</td><td>مرونة عالية أمام المتغيرات.</td><td>استجابة أسرع للأعطال ضمن الخطة الخمسية.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="sec" id="staff">
+        <div class="sec-head"><h2>ثالثاً: الهيكل البشري (42 موظفاً)</h2><span class="sec-num">التنظيم</span></div>
+        <div class="two-col">
+          <div class="card-box"><h3>القيادة والإشراف</h3><p>إدارة عامة لمتابعة الخطة الخمسية، ومشرفو ورديات لتطبيق وحدة الأمر وتوثيق التقارير اليومية.</p></div>
+          <div class="card-box"><h3>التشغيل والخدمات</h3><p>فرق متخصصة للبولينغ، الألعاب، السناك، الصيانة الوقائية، والسلامة عبر الطوابق الأربعة والسطح.</p></div>
+        </div>
+      </section>
+
+      <section class="sec" id="env">
+        <div class="sec-head"><h2>رابعاً: دراسة البيئة</h2><span class="sec-num">S / T</span></div>
+        <div class="two-col">
+          <div class="card-box"><h3>البيئة الاجتماعية (S)</h3><p>توازن بين جلسات الشباب والعائلات في منطقة الشعلان بدمشق.</p></div>
+          <div class="card-box"><h3>البيئة التقنية والفنية (T)</h3><p>هوية بصرية دمشقية متماسكة مع أنظمة إضاءة وصوتيات وتشغيل حديثة.</p></div>
+        </div>
+      </section>
+
+      <section class="sec" id="plan">
+        <div class="sec-head"><h2>خامساً: الخطة الخمسية</h2><span class="sec-num">5 سنوات</span></div>
+        <div class="three-col">
+          <div class="card-box"><h3>السنة 1–2</h3><p>تثبيت الأدلة التشغيلية، تدريب الكادر، وضبط الانضباط اليومي.</p></div>
+          <div class="card-box"><h3>السنة 3–4</h3><p>تحسين العروض الموسمية، كفاءة الطاقة، وتحليل التغذية الراجعة.</p></div>
+          <div class="card-box"><h3>السنة 5</h3><p>مراجعة شاملة للأداء وتحديث التجهيزات وفق المدخل الموقفي.</p></div>
+        </div>
+      </section>
+
+      <section class="sec" id="ops">
+        <div class="sec-head"><h2>سادساً: السلامة ومؤشرات الأداء (KPI)</h2><span class="sec-num">الرقابة</span></div>
+        <div class="two-col">
+          <div class="card-box"><h3>بروتوكول السلامة</h3><p>فحص افتتاحي وإغلاقي للممرات والكهرباء والسطح مع تدريب إخلاء فصلي.</p></div>
+          <div class="card-box"><h3>مؤشرات KPI</h3><p>زمن الاستجابة للأعطال، مدة انتظار السناك، معدل دوران الموظفين، ورضا الزوار.</p></div>
+        </div>
+      </section>
+
+      <footer class="colophon" id="credits">
+        <div>
+          <h2>إعداد وتخطيط وتنفيذ المشروع</h2>
+          <p>تم إعداد وتنفيذ هذا السجل بواسطة غيث وتالا ودلال وليث.</p>
+        </div>
+        <div class="team"><span>غيث</span><span>تالا</span><span>دلال</span><span>ليث</span></div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lbImg" alt="" />
+    <div class="lightbox-cap" id="lbCap"></div>
+    <div class="lightbox-actions">
+      <button type="button" class="btn-gold" id="lbPrev">السابق</button>
+      <button type="button" class="btn-gold" id="lbNext">التالي</button>
+      <button type="button" class="btn-outline" id="lbClose">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const fayolData = [
+        ["تقسيم العمل", "فصل فرق البولينغ، السناك، الألعاب، الصيانة، والسطح.", "تقليل الأخطاء المتقاطعة.", "انسيابية الخدمة وتقليل الانتظار."],
+        ["السلطة والمسؤولية", "ربط صلاحية إيقاف ممر أو جهاز بمسؤولية السلامة.", "منع القرارات العشوائية.", "محاسبة واضحة وحماية المعدات."],
+        ["الانضباط", "التزام الورديات، اللباس، وقوائم الفحص الافتتاحية.", "ثبات مستوى الضيافة.", "انخفاض المخالفات التشغيلية."],
+        ["وحدة الأمر", "مرجع إشرافي واحد لكل موظف في الوردية.", "إزالة تضارب التعليمات.", "تنفيذ أسرع ووضوح في التوجيه."],
+        ["وحدة التوجيه", "خطة تشغيل واحدة لكل قسم ضمن الخطة الخمسية.", "توحيد الجهود نحو KPI.", "اتساق العروض والخدمات."],
+        ["خضوع المصلحة الفردية للعامة", "تقديم سلامة الزوار والمنشأة على المجاملات.", "حماية سمعة الشعلان.", "ثقة أعلى من العائلات والشباب."],
+        ["المكافأة", "حوافز مرتبطة بالالتزام وتقييم الزوار.", "تحفيز بضبط مالي.", "تحسن جودة الخدمة اليومية."],
+        ["المركزية", "حصر القرارات الاستراتيجية والميزانية بالإدارة العليا.", "ضبط الهوية والإنفاق.", "اتساق المعايير عبر الطوابق."],
+        ["تدرج السلطة", "قناة تصعيد واضحة من الموظف للمشرف ثم الإدارة.", "سرعة معالجة الأعطال.", "حل أسرع دون فوضى."],
+        ["النظام والترتيب", "مواقع ثابتة للمعدات، المخزون، وملفات الفحص.", "تقليل الضياع وقت الذروة.", "سرعة الصيانة والتموين."],
+        ["العدالة والإنصاف", "معايير موحدة لتوزيع الورديات والمكافآت.", "تعزيز الثقة الداخلية.", "استقرار معنوي أعلى."],
+        ["استقرار الموظفين", "مناوبات متوازنة ومسار تدريبي للكادر.", "حفظ الخبرة التشغيلية.", "خفض معدل دوران الموظفين."],
+        ["المبادرة", "تشجيع مقترحات تحسين الخدمة والعروض الموسمية.", "حلول من خط المواجهة.", "أفكار عملية بتكلفة منخفضة."],
+        ["روح الفريق", "تنسيق مشترك بين السناك والصالات وقت الذروة.", "تكامل الأدوار.", "تجربة زيارة متماسكة."]
+      ];
+
+      const tbody = document.getElementById("fayolRows");
+      tbody.innerHTML = fayolData.map((r, i) =>
+        `<tr><td>${i + 1}</td><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`
+      ).join("");
+
+      const blocks = Array.from(document.querySelectorAll(".school-block"));
+      const chips = Array.from(document.querySelectorAll(".chip-btn"));
+      const searchBox = document.getElementById("searchBox");
+      let activeSchool = "all";
+
+      function applyFilters() {
+        const q = searchBox.value.trim().toLowerCase();
+        blocks.forEach((b) => {
+          const matchSchool = activeSchool === "all" || b.dataset.schoolId === activeSchool;
+          const matchText = !q || b.textContent.toLowerCase().includes(q);
+          b.style.display = matchSchool && matchText ? "" : "none";
+        });
+      }
+
+      chips.forEach((btn) => btn.addEventListener("click", () => {
+        activeSchool = btn.dataset.school;
+        chips.forEach((c) => c.setAttribute("aria-pressed", String(c === btn)));
+        applyFilters();
+      }));
+      searchBox.addEventListener("input", applyFilters);
+
+      document.getElementById("resetFilterBtn").addEventListener("click", () => {
+        activeSchool = "all";
+        searchBox.value = "";
+        chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.school === "all")));
+        applyFilters();
+      });
+
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+      const imgs = Array.from(document.querySelectorAll(".floor-media img"));
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      let idx = 0;
+      function openLb(i) {
+        idx = (i + imgs.length) % imgs.length;
+        lbImg.src = imgs[idx].currentSrc || imgs[idx].src;
+        lbCap.textContent = `${imgs[idx].alt} (${idx + 1} / ${imgs.length})`;
+        lb.classList.add("open");
+      }
+      imgs.forEach((img, i) => img.addEventListener("click", () => openLb(i)));
+      document.getElementById("lbPrev").addEventListener("click", () => openLb(idx - 1));
+      document.getElementById("lbNext").addEventListener("click", () => openLb(idx + 1));
+      document.getElementById("lbClose").addEventListener("click", () => lb.classList.remove("open"));
+      lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.remove("open"); });
+    })();
+  </script>
+</body>
+</html>
+
